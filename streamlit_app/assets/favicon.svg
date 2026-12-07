@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="favBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="favRim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <linearGradient id="fBar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#favBg)" stroke="url(#favRim)" stroke-width="2"/>
+  <!-- 3 ascending bars -->
+  <rect x="18" y="32" width="6" height="16" rx="3" fill="#06B6D4"/>
+  <rect x="28" y="24" width="6" height="24" rx="3" fill="#6366F1"/>
+  <rect x="38" y="16" width="6" height="32" rx="3" fill="#A855F7"/>
+  <!-- Trendline &amp; Dot -->
+  <path d="M 14 36 L 27 26 L 44 14" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="44" cy="14" r="3" fill="#FFFFFF"/>
+</svg>

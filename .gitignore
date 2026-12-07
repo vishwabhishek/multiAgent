@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+.env.*
+venv/
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.bak
+
+# Node
+node_modules/
+
+# Runtime generated outputs
+eda_outputs/
+models/
+
+# Local thesis documentation & helper scripts (kept locally, excluded from git)
+reports/*.docx
+reports/*.odt
+reports/*.pdf
+reports/*.py
+reports/thesis_assets/
+reports/thesis_source/
+scripts/

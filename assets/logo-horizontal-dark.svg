@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="brandGrad" x1="0" y1="0" x2="350" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+
+    <linearGradient id="brandGradLight" x1="0" y1="0" x2="350" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+
+    <!-- Icon Components Gradients -->
+    <linearGradient id="iconRim" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+
+    <linearGradient id="iconBgDark" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+
+    <linearGradient id="iconBgLight" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+
+    <!-- Bars Gradients -->
+    <linearGradient id="b1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient>
+    <linearGradient id="b2" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#818CF8"/></linearGradient>
+    <linearGradient id="b3" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#C084FC"/></linearGradient>
+
+    <linearGradient id="hTrend" x1="70" y1="160" x2="170" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F2FE"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+
+    <filter id="hGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <filter id="hShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="320" rx="24" fill="#0B0F19"/>
+
+  <!-- LEFT: ICON EMBLEM (Scale 240x240 inside (40, 40)) -->
+  <g id="leftIcon" transform="translate(40, 40)">
+    <!-- Base Squircle -->
+    <rect width="240" height="240" rx="56" 
+          fill="url(#iconBgDark)" 
+          stroke="url(#iconRim)" stroke-width="2.2" filter="url(#hShadow)"/>
+
+    <!-- Concentric Cyber Rings -->
+    <circle cx="120" cy="120" r="92" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.25"/>
+    <circle cx="120" cy="120" r="68" fill="none" stroke="#818CF8" stroke-width="1" stroke-dasharray="3 4" opacity="0.2"/>
+
+    <!-- A2A Hexagon Network -->
+    <polygon points="120,48 182,84 182,156 120,192 58,156 58,84" 
+             fill="none" stroke="url(#iconRim)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.6"/>
+
+    <!-- Analytics Bars -->
+    <rect x="88" y="126" width="16" height="38" rx="8" fill="url(#b1)"/>
+    <rect x="112" y="100" width="16" height="64" rx="8" fill="url(#b2)"/>
+    <rect x="136" y="74" width="16" height="90" rx="8" fill="url(#b3)"/>
+
+    <!-- Trendline Curve -->
+    <path d="M 74 156 C 92 156 104 130 120 114 S 150 78 166 64" 
+          fill="none" stroke="url(#hTrend)" stroke-width="3.5" stroke-linecap="round" filter="url(#hGlow)"/>
+    <circle cx="166" cy="64" r="5" fill="#FFFFFF" stroke="#F43F5E" stroke-width="2"/>
+
+    <!-- 6 Agent Peripheral Nodes -->
+    <circle cx="120" cy="48" r="8" fill="#0F172A" stroke="#06B6D4" stroke-width="2"/>
+    <circle cx="120" cy="48" r="3.5" fill="#06B6D4"/>
+
+    <circle cx="182" cy="84" r="8" fill="#0F172A" stroke="#10B981" stroke-width="2"/>
+    <circle cx="182" cy="84" r="3.5" fill="#10B981"/>
+
+    <circle cx="182" cy="156" r="8" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
+    <circle cx="182" cy="156" r="3.5" fill="#F59E0B"/>
+
+    <circle cx="120" cy="192" r="8" fill="#0F172A" stroke="#F43F5E" stroke-width="2"/>
+    <circle cx="120" cy="192" r="3.5" fill="#F43F5E"/>
+
+    <circle cx="58" cy="156" r="8" fill="#0F172A" stroke="#A855F7" stroke-width="2"/>
+    <circle cx="58" cy="156" r="3.5" fill="#A855F7"/>
+
+    <circle cx="58" cy="84" r="8" fill="#0F172A" stroke="#3B82F6" stroke-width="2"/>
+    <circle cx="58" cy="84" r="3.5" fill="#3B82F6"/>
+
+    <!-- Gemini AI Star -->
+    <g transform="translate(98, 70) scale(0.65)">
+      <path d="M 0 -18 C 0 -5, 5 0, 18 0 C 5 0, 0 5, 0 18 C 0 5, -5 0, -18 0 C -5 0, 0 -5, 0 -18 Z" 
+            fill="#FFFFFF" filter="url(#hGlow)"/>
+    </g>
+  </g>
+
+  <!-- RIGHT: BRAND TYPOGRAPHY &amp; BADGE -->
+  <g transform="translate(325, 60)">
+    <!-- Main Title Line -->
+    <text x="0" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1">
+      <tspan fill="#F8FAFC">MultiAgent</tspan>
+      <tspan fill="url(#brandGrad)"> AutoML</tspan>
+    </text>
+
+    <!-- Subtitle Line: Data Analyst -->
+    <text x="3" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#94A3B8" letter-spacing="6">
+      DATA ANALYST
+    </text>
+
+    <!-- Tech Stack Pill Badge -->
+    <g transform="translate(0, 158)">
+      <rect width="680" height="42" rx="21" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      
+      <!-- Sparkle Icon in Badge -->
+      <circle cx="24" cy="21" r="5" fill="#38BDF8"/>
+      
+      <!-- Badge Text with Escaped Entities -->
+      <text x="40" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#38BDF8" letter-spacing="1.5">
+        AUTONOMOUS A2A ORCHESTRATION &#8226; MCP TOOLS &#8226; GEMINI REASONING
+      </text>
+    </g>
+  </g>
+</svg>

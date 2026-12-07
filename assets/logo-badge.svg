@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="emblemGrad" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="60%" stop-color="#090D1A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    <linearGradient id="ringGold" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="25%" stop-color="#818CF8"/>
+      <stop offset="50%" stop-color="#C084FC"/>
+      <stop offset="75%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+
+    <radialGradient id="innerCoreGlow" cx="300" cy="300" r="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#0284C7" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="badgeGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <filter id="badgeShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+
+    <!-- Path for Top Text Arc -->
+    <path id="textArcTop" d="M 80 300 A 220 220 0 1 1 520 300" fill="none"/>
+    <!-- Path for Bottom Text Arc -->
+    <path id="textArcBottom" d="M 520 300 A 220 220 0 0 1 80 300" fill="none"/>
+  </defs>
+
+  <!-- Outer Shadowed Base Circle -->
+  <circle cx="300" cy="300" r="280" fill="url(#emblemGrad)" stroke="url(#ringGold)" stroke-width="4" filter="url(#badgeShadow)"/>
+
+  <!-- Concentric Decorative Track -->
+  <circle cx="300" cy="300" r="255" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="300" cy="300" r="235" fill="none" stroke="url(#ringGold)" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6"/>
+  <circle cx="300" cy="300" r="185" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <circle cx="300" cy="300" r="185" fill="url(#innerCoreGlow)"/>
+
+  <!-- Curved Text: Top Arc (MULTI-AGENT AUTOML DATA ANALYST) -->
+  <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18.5" font-weight="800" fill="#E2E8F0" letter-spacing="4.5">
+    <textPath href="#textArcTop" startOffset="50%" text-anchor="middle">
+      MULTI-AGENT AUTOML &#8226; A2A &amp; MCP
+    </textPath>
+  </text>
+
+  <!-- Curved Text: Bottom Arc (AUTONOMOUS ENTERPRISE INTELLIGENCE) -->
+  <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#38BDF8" letter-spacing="3.5">
+    <textPath href="#textArcBottom" startOffset="50%" text-anchor="middle">
+      &#8226; AUTONOMOUS DATA INTELLIGENCE &#8226;
+    </textPath>
+  </text>
+
+  <!-- CENTER EMBLEM: Hexagon Swarm &amp; Data Bars -->
+  <g transform="translate(300, 300)">
+    <!-- Central Hexagon -->
+    <polygon points="0,-120 104,-60 104,60 0,120 -104,60 -104,-60" 
+             fill="#090D1A" stroke="url(#ringGold)" stroke-width="2.5" opacity="0.85"/>
+
+    <!-- Inner Radial Connections -->
+    <line x1="0" y1="-120" x2="0" y2="120" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.4"/>
+    <line x1="104" y1="-60" x2="-104" y2="60" stroke="#818CF8" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.4"/>
+    <line x1="104" y1="60" x2="-104" y2="-60" stroke="#C084FC" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.4"/>
+
+    <!-- Data Bars -->
+    <rect x="-42" y="-10" width="20" height="60" rx="10" fill="#0284C7"/>
+    <rect x="-10" y="-35" width="20" height="85" rx="10" fill="#6366F1"/>
+    <rect x="22" y="-65" width="20" height="115" rx="10" fill="#A855F7"/>
+
+    <!-- Trendline -->
+    <path d="M -55 45 C -30 45 -10 10 15 -15 S 45 -60 62 -75" 
+          fill="none" stroke="#00F2FE" stroke-width="4" stroke-linecap="round" filter="url(#badgeGlow)"/>
+    <circle cx="62" cy="-75" r="6" fill="#FFFFFF" stroke="#F43F5E" stroke-width="2.5"/>
+
+    <!-- 6 Hexagon Swarm Agent Markers -->
+    <!-- Profiler -->
+    <circle cx="0" cy="-120" r="14" fill="#0F172A" stroke="#06B6D4" stroke-width="2.5"/>
+    <circle cx="0" cy="-120" r="5" fill="#06B6D4"/>
+
+    <!-- EDA -->
+    <circle cx="104" cy="-60" r="14" fill="#0F172A" stroke="#10B981" stroke-width="2.5"/>
+    <circle cx="104" cy="-60" r="5" fill="#10B981"/>
+
+    <!-- AutoML -->
+    <circle cx="104" cy="60" r="14" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5"/>
+    <circle cx="104" cy="60" r="5" fill="#F59E0B"/>
+
+    <!-- Verifier -->
+    <circle cx="0" cy="120" r="14" fill="#0F172A" stroke="#F43F5E" stroke-width="2.5"/>
+    <circle cx="0" cy="120" r="5" fill="#F43F5E"/>
+
+    <!-- Notebook -->
+    <circle cx="-104" cy="60" r="14" fill="#0F172A" stroke="#A855F7" stroke-width="2.5"/>
+    <circle cx="-104" cy="60" r="5" fill="#A855F7"/>
+
+    <!-- Gemini -->
+    <circle cx="-104" cy="-60" r="14" fill="#0F172A" stroke="#3B82F6" stroke-width="2.5"/>
+    <circle cx="-104" cy="-60" r="5" fill="#3B82F6"/>
+
+    <!-- Gemini Center Star -->
+    <g transform="translate(-25, -60) scale(0.9)">
+      <path d="M 0 -18 C 0 -5, 5 0, 18 0 C 5 0, 0 5, 0 18 C 0 5, -5 0, -18 0 C -5 0, 0 -5, 0 -18 Z" 
+            fill="#FFFFFF" filter="url(#badgeGlow)"/>
+    </g>
+  </g>
+</svg>

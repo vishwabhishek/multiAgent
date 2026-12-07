@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#090D1A"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+
+    <linearGradient id="bgGradLight" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+
+    <!-- Glowing Rim Gradient -->
+    <linearGradient id="rimGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#6366F1" stop-opacity="0.7"/>
+      <stop offset="70%" stop-color="#A855F7" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.6"/>
+    </linearGradient>
+
+    <!-- Radial Ambient Core Glow -->
+    <radialGradient id="coreGlow" cx="256" cy="256" r="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Hexagon Bus Gradient -->
+    <linearGradient id="hexBusGrad" x1="126" y1="106" x2="386" y2="406" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="25%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="75%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+
+    <!-- Data Analytics Bars Gradients -->
+    <linearGradient id="bar1Grad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="bar2Grad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="bar3Grad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+
+    <!-- Trendline Curve Gradient -->
+    <linearGradient id="trendGrad" x1="160" y1="340" x2="360" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F2FE"/>
+      <stop offset="40%" stop-color="#4FACFE"/>
+      <stop offset="75%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+
+    <!-- Sparkle Star Gradient -->
+    <radialGradient id="starGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Filter for Luminous Neon Glow -->
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Container Base -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)" stroke="url(#rimGrad)" stroke-width="3" filter="url(#softShadow)"/>
+
+  <!-- Ambient Core Glow -->
+  <circle cx="256" cy="256" r="190" fill="url(#coreGlow)"/>
+
+  <!-- Orbital Cyber Rings (A2A Bus & Protocol Rings) -->
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.18"/>
+  <circle cx="256" cy="256" r="128" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.22"/>
+  <circle cx="256" cy="256" r="80" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 4" opacity="0.22"/>
+
+  <!-- Agent Interconnect Bus (A2A Hexagon Network) -->
+  <polygon points="256,106 386,181 386,331 256,406 126,331 126,181" 
+           fill="none" stroke="url(#hexBusGrad)" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.6"/>
+
+  <!-- Radial Spoke Connections to Core -->
+  <line x1="256" y1="106" x2="256" y2="256" stroke="#22D3EE" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4"/>
+  <line x1="386" y1="181" x2="256" y2="256" stroke="#34D399" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4"/>
+  <line x1="386" y1="331" x2="256" y2="256" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4"/>
+  <line x1="256" y1="406" x2="256" y2="256" stroke="#F43F5E" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4"/>
+  <line x1="126" y1="331" x2="256" y2="256" stroke="#A855F7" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4"/>
+  <line x1="126" y1="181" x2="256" y2="256" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4"/>
+
+  <!-- CENTRAL ANALYTICS &amp; AUTOML MOTIF -->
+  <!-- Data Chart Foundation: Stylized 3D Rounded Bars -->
+  <g id="analyticsBars">
+    <!-- Bar 1 (Left - Profiler / Input) -->
+    <rect x="188" y="270" width="32" height="74" rx="16" fill="url(#bar1Grad)"/>
+    <rect x="192" y="274" width="8" height="66" rx="4" fill="#FFFFFF" opacity="0.3"/>
+
+    <!-- Bar 2 (Center - EDA / Processing) -->
+    <rect x="240" y="220" width="32" height="124" rx="16" fill="url(#bar2Grad)"/>
+    <rect x="244" y="224" width="8" height="116" rx="4" fill="#FFFFFF" opacity="0.3"/>
+
+    <!-- Bar 3 (Right - AutoML / Model Peak) -->
+    <rect x="292" y="170" width="32" height="174" rx="16" fill="url(#bar3Grad)"/>
+    <rect x="296" y="174" width="8" height="166" rx="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+
+  <!-- Dynamic Predictive Trendline Curve (AutoML Optimization Arc) -->
+  <path d="M 160 330 C 195 330 220 280 256 245 S 315 175 352 142" 
+        fill="none" stroke="url(#trendGrad)" stroke-width="5" stroke-linecap="round" filter="url(#neonGlow)"/>
+
+  <!-- Trendline Apex Orb -->
+  <circle cx="352" cy="142" r="10" fill="#FFFFFF" stroke="#F43F5E" stroke-width="3.5" filter="url(#neonGlow)"/>
+  <circle cx="352" cy="142" r="4" fill="#F43F5E"/>
+
+  <!-- 6 AGENT NODES (Representing the 6 Core Multi-Agent Swarm Members) -->
+  <!-- Node 1: Profiler Agent (Top) -->
+  <g id="agentProfiler" transform="translate(256, 106)">
+    <circle r="18" fill="#0F172A" stroke="#06B6D4" stroke-width="3" filter="url(#neonGlow)"/>
+    <circle r="7" fill="#06B6D4"/>
+  </g>
+
+  <!-- Node 2: EDA Agent (Top-Right) -->
+  <g id="agentEDA" transform="translate(386, 181)">
+    <circle r="18" fill="#0F172A" stroke="#10B981" stroke-width="3" filter="url(#neonGlow)"/>
+    <circle r="7" fill="#10B981"/>
+  </g>
+
+  <!-- Node 3: AutoML Model Agent (Bottom-Right) -->
+  <g id="agentAutoML" transform="translate(386, 331)">
+    <circle r="18" fill="#0F172A" stroke="#F59E0B" stroke-width="3" filter="url(#neonGlow)"/>
+    <circle r="7" fill="#F59E0B"/>
+  </g>
+
+  <!-- Node 4: Verifier Agent (Bottom) -->
+  <g id="agentVerifier" transform="translate(256, 406)">
+    <circle r="18" fill="#0F172A" stroke="#F43F5E" stroke-width="3" filter="url(#neonGlow)"/>
+    <circle r="7" fill="#F43F5E"/>
+  </g>
+
+  <!-- Node 5: Notebook Synthesizer Agent (Bottom-Left) -->
+  <g id="agentNotebook" transform="translate(126, 331)">
+    <circle r="18" fill="#0F172A" stroke="#A855F7" stroke-width="3" filter="url(#neonGlow)"/>
+    <circle r="7" fill="#A855F7"/>
+  </g>
+
+  <!-- Node 6: Gemini Explainer Agent (Top-Left) -->
+  <g id="agentGemini" transform="translate(126, 181)">
+    <circle r="18" fill="#0F172A" stroke="#3B82F6" stroke-width="3" filter="url(#neonGlow)"/>
+    <circle r="7" fill="#3B82F6"/>
+  </g>
+
+  <!-- Brilliant Gemini Intelligence Sparkle Core (4-Pointed Star) -->
+  <g id="geminiSparkle" transform="translate(210, 160) scale(1.15)">
+    <!-- Star Glow -->
+    <circle cx="0" cy="0" r="28" fill="url(#starGlow)" opacity="0.8"/>
+    <!-- 4-point Diamond Star Vector -->
+    <path d="M 0 -22 C 0 -6, 6 0, 22 0 C 6 0, 0 6, 0 22 C 0 6, -6 0, -22 0 C -6 0, 0 -6, 0 -22 Z" 
+          fill="#FFFFFF" filter="url(#neonGlow)"/>
+    <circle cx="0" cy="0" r="3.5" fill="#38BDF8"/>
+  </g>
+
+  <!-- Micro Sparkle Accent -->
+  <g id="microSparkle" transform="translate(365, 235) scale(0.65)">
+    <path d="M 0 -16 C 0 -4, 4 0, 16 0 C 4 0, 0 4, 0 16 C 0 4, -4 0, -16 0 C -4 0, 0 -4, 0 -16 Z" 
+          fill="#FFFFFF" opacity="0.9"/>
+  </g>
+</svg>

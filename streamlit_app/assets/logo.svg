@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1120" height="280" viewBox="0 0 1120 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Royal Blue Gradient -->
+    <linearGradient id="blueLegGrad" x1="240" y1="90" x2="350" y2="245" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0860E0"/>
+      <stop offset="100%" stop-color="#024CB5"/>
+    </linearGradient>
+
+    <!-- Star Glow -->
+    <radialGradient id="starRadial" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0860E0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ==================== LEFT ICON MARK ==================== -->
+  <g id="iconMark">
+    <!-- Left Navy Chevron / Leg -->
+    <path d="M 40 245 L 175 35 C 182 25, 196 25, 203 35 L 255 110 L 210 110 C 195 110, 185 120, 175 135 L 105 245 Z" 
+          fill="#00163E"/>
+
+    <!-- Inner Dark Arch Fill -->
+    <path d="M 125 245 L 180 155 C 190 140, 202 140, 212 155 L 235 190 L 195 245 Z" 
+          fill="#00163E"/>
+
+    <!-- Right Electric Blue Folded Ribbon Leg -->
+    <path d="M 215 100 C 220 92, 230 92, 238 92 L 305 92 C 322 92, 332 102, 338 116 L 380 220 C 385 232, 376 245, 362 245 L 320 245 C 310 245, 302 238, 298 228 L 268 152 C 265 146, 258 142, 250 142 L 232 142 L 185 245 Z" 
+          fill="url(#blueLegGrad)"/>
+
+    <!-- 4-Pointed Gemini Sparkle Star -->
+    <g transform="translate(352, 92)">
+      <path d="M 0 -24 C 0 -6, 6 0, 24 0 C 6 0, 0 6, 0 24 C 0 6, -6 0, -24 0 C -6 0, 0 -6, 0 -24 Z" 
+            fill="#0860E0"/>
+      <circle cx="0" cy="0" r="3" fill="#38BDF8"/>
+    </g>
+  </g>
+
+  <!-- ==================== VERTICAL DIVIDER ==================== -->
+  <line x1="430" y1="45" x2="430" y2="235" stroke="#00163E" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- ==================== TYPOGRAPHY ==================== -->
+  <g transform="translate(470, 0)">
+    <!-- Line 1: AUTONOMOUS -->
+    <text x="0" y="105" 
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" 
+          font-size="64" font-weight="900" fill="#00163E" letter-spacing="1">
+      AUTONOMOUS
+    </text>
+
+    <!-- Line 2: MULTI-AGENT -->
+    <text x="0" y="175" 
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" 
+          font-size="64" font-weight="900" fill="#00163E" letter-spacing="1">
+      MULTI-AGENT
+    </text>
+
+    <!-- Line 3: AutoML DATA ANALYST -->
+    <text x="5" y="228" 
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" 
+          font-size="24" font-weight="600" fill="#00163E" letter-spacing="8">
+      AutoML DATA ANALYST
+    </text>
+  </g>
+</svg>
