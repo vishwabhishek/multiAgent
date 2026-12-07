@@ -1,42 +1,6 @@
-import base64
 import os
 import pandas as pd
 import streamlit as st
-
-
-def _load_svg_data_uri(svg_path: str) -> str | None:
-    """Read an SVG file and encode it as a base64 data URI."""
-    if not os.path.exists(svg_path):
-        return None
-    with open(svg_path, "rb") as f:
-        encoded = base64.b64encode(f.read()).decode("ascii")
-    return f"data:image/svg+xml;base64,{encoded}"
-
-
-def render_brand_logo(max_width_px: int = 440) -> None:
-    """Render a responsive, theme-aware SVG brand logo."""
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    is_night = st.session_state.get("theme", "Day") == "Night"
-    svg_name = "logo-dark.svg" if is_night else "logo.svg"
-    svg_path = os.path.join(base_dir, "streamlit_app", "assets", svg_name)
-    data_uri = _load_svg_data_uri(svg_path)
-
-    if data_uri:
-        st.markdown(
-            f"""
-            <div class="brand-logo-wrap">
-              <img
-                src="{data_uri}"
-                alt="Autonomous Multi-Agent AutoML Data Analyst"
-                class="brand-logo-img"
-                style="width: min({max_width_px}px, 100%);"
-              />
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    else:
-        st.title("Autonomous Multi-Agent AutoML Data Analyst")
 
 
 def apply_theme() -> None:
@@ -195,17 +159,12 @@ def apply_theme() -> None:
           color: var(--text-primary) !important;
         }}
 
-        /* Responsive brand logo */
-        .brand-logo-wrap {{
-          padding-block: 0.25rem 0.75rem;
-          max-inline-size: 100%;
-        }}
-        .brand-logo-img {{
-          display: block;
-          height: auto;
-          aspect-ratio: 4 / 1;
-          max-inline-size: 100%;
-          object-fit: contain;
+        /* Responsive images / brand logo */
+        [data-testid="stImage"],
+        [data-testid="stImage"] img {{
+          max-inline-size: 100% !important;
+          height: auto !important;
+          border-radius: 10px;
         }}
 
         /* Typography & readable line lengths */

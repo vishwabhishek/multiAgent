@@ -16,14 +16,23 @@ st.set_page_config(
     initial_sidebar_state="auto",
 )
 
-from theme_helper import apply_theme, render_brand_logo
+import importlib
+import theme_helper
+importlib.reload(theme_helper)
+from theme_helper import apply_theme
 apply_theme()
 
 from tools.file_tools import FileTools
 from tools.dataset_tools import DatasetTools
 from tools.memory_tools import MemoryTools
 
-render_brand_logo(max_width_px=440)
+is_night = st.session_state.get("theme", "Day") == "Night"
+logo_file = "logo-white.png" if is_night and os.path.exists(os.path.join(BASE_DIR, "streamlit_app", "assets", "logo-white.png")) else "logo.png"
+logo_path = os.path.join(BASE_DIR, "streamlit_app", "assets", logo_file)
+if os.path.exists(logo_path):
+    st.image(logo_path, width=480)
+else:
+    st.title("🤖 Multi-Agent Data Analyst")
 
 
 # --------------------------------------------------------
