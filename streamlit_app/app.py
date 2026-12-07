@@ -12,21 +12,18 @@ favicon_path = os.path.join(BASE_DIR, "streamlit_app", "assets", "favicon.png")
 st.set_page_config(
     page_title="Multi-Agent AutoML Data Analyst",
     page_icon=favicon_path if os.path.exists(favicon_path) else "🤖",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="auto",
 )
 
-from theme_helper import apply_theme
+from theme_helper import apply_theme, render_brand_logo
 apply_theme()
 
 from tools.file_tools import FileTools
 from tools.dataset_tools import DatasetTools
 from tools.memory_tools import MemoryTools
 
-logo_path = os.path.join(BASE_DIR, "streamlit_app", "assets", "logo.png")
-if os.path.exists(logo_path):
-    st.image(logo_path, use_container_width=True)
-else:
-    st.title("🤖 Multi-Agent Data Analyst")
+render_brand_logo(max_width_px=440)
 
 
 # --------------------------------------------------------
@@ -39,15 +36,17 @@ uploaded = st.file_uploader("Upload CSV file", type=["csv"])
 if uploaded:
     df = pd.read_csv(uploaded)
     st.session_state["uploaded_df"] = df
-    st.success("File uploaded successfully!")
-    st.dataframe(df)
+    st.session_state["uploaded_filename"] = uploaded.name
+    st.success(f"File uploaded successfully! ({uploaded.name})")
+    st.dataframe(df.head(10), use_container_width=True, hide_index=True)
 
     # Save to memory using MCP
     MemoryTools().save("file_uploaded", {"rows": len(df), "cols": list(df.columns)})
 elif "uploaded_df" in st.session_state:
     df = st.session_state["uploaded_df"]
-    st.success("File uploaded successfully! (Mental_Health_and_Social_Media_Balance_Dataset.csv)")
-    st.dataframe(df.head(10), use_container_width=True)
+    fname = st.session_state.get("uploaded_filename", "Sample Dataset")
+    st.info(f"Active dataset: **{fname}** ({df.shape[0]} rows × {df.shape[1]} columns)")
+    st.dataframe(df.head(10), use_container_width=True, hide_index=True)
 
 
 

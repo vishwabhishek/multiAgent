@@ -45,10 +45,13 @@ class DatasetTools:
     def profile_column(self, df: pd.DataFrame, col: str):
         try:
             series = df[col]
-            missing = series.isnull().sum()
-            missing_pct = round(missing / len(series) * 100, 2)
-            unique = series.nunique()
-            sample_vals = series.dropna().unique()[:5].tolist()
+            missing = int(series.isnull().sum())
+            missing_pct = float(round(missing / len(series) * 100, 2)) if len(series) else 0.0
+            unique = int(series.nunique())
+            sample_vals = [
+                v.item() if hasattr(v, "item") else v
+                for v in series.dropna().unique()[:5].tolist()
+            ]
 
             profile = {
                 "dtype": str(series.dtype),
@@ -67,9 +70,13 @@ class DatasetTools:
                     "std": float(series.std())
                 })
 
-            # Categorical stats
-            elif series.dtype == "object" or pd.api.types.is_categorical_dtype(series):
-                top_counts = series.value_counts().head(5).to_dict()
+            # Categorical / string stats
+            elif (
+                pd.api.types.is_object_dtype(series)
+                or pd.api.types.is_string_dtype(series)
+                or isinstance(series.dtype, pd.CategoricalDtype)
+            ):
+                top_counts = {str(k): int(v) for k, v in series.value_counts().head(5).items()}
                 profile.update({"top_values": top_counts})
 
             return {"status": "success", "profile": profile}
@@ -82,17 +89,17 @@ class DatasetTools:
     # ----------------------------------------------------
     def duplicate_analysis(self, df: pd.DataFrame):
         try:
-            total_dupes = df.duplicated().sum()
+            total_dupes = int(df.duplicated().sum())
             duplicated_rows = df[df.duplicated(keep=False)].head(20).to_dict(orient="records")
 
             per_column = {
-                col: df[col].duplicated().sum()
+                str(col): int(df[col].duplicated().sum())
                 for col in df.columns
             }
 
             return {
                 "status": "success",
-                "total_duplicates": int(total_dupes),
+                "total_duplicates": total_dupes,
                 "sample_duplicate_rows": duplicated_rows,
                 "duplicates_per_column": per_column
             }
@@ -108,7 +115,7 @@ class DatasetTools:
 
         # try datetime
         try:
-            pd.to_datetime(s, errors="raise")
+            pd.to_datetime(s, errors="raise", format="mixed")
             return "datetime"
         except Exception:
             pass
@@ -136,7 +143,7 @@ class DatasetTools:
         try:
             suggestions = {}
             for col in df.columns:
-                if df[col].dtype == "object":
+                if pd.api.types.is_object_dtype(df[col]) or pd.api.types.is_string_dtype(df[col]):
                     suggestions[col] = self.auto_detect_dtype(df[col])
 
             return {"status": "success", "suggestions": suggestions}

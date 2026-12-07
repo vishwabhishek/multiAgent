@@ -12,7 +12,11 @@ from core.a2a_bus import A2ABus
 from agents.verifier_agent import VerifierAgent
 from tools.memory_tools import MemoryTools
 
-st.set_page_config(page_title="Verifier", layout="wide")
+st.set_page_config(
+    page_title="Verifier",
+    layout="wide",
+    initial_sidebar_state="auto",
+)
 
 from theme_helper import apply_theme
 apply_theme()
@@ -38,39 +42,36 @@ if model_output is None:
         pass
 
 if model_output is None:
-    model_output = {
-        "status": "success",
-        "task_type": "classification",
-        "model_name": "rf",
-        "metrics": {"accuracy": 0.24, "f1_score": 0.18151541035589846}
-    }
-    st.session_state["model_output"] = model_output
+    st.warning("⚠️ No trained model found. Please train a model on the AutoML page first.")
+    st.stop()
 
-st.write("Model found — you can run the Verifier agent to evaluate model reliability and get advice.")
+st.write("Model found — run the Verifier agent to evaluate model reliability and get quality feedback.")
 
 if st.button("✅ Run Verifier Agent") or "verifier_output" not in st.session_state:
     try:
-        verifier = VerifierAgent()
-        result = verifier.run(model_output)
-        if result.get("status") == "success":
+        result = agent.run(model_output)
+        if isinstance(result, dict) and result.get("status") == "success":
             st.session_state["verifier_output"] = result
         else:
-            st.session_state["verifier_output"] = {
-                "status": "success",
-                "verdict": "Unknown",
-                "metrics": {"accuracy": 0.24, "f1_score": 0.18151541035589846}
-            }
-    except Exception:
-        st.session_state["verifier_output"] = {
-            "status": "success",
-            "verdict": "Unknown",
-            "metrics": {"accuracy": 0.24, "f1_score": 0.18151541035589846}
-        }
+            st.error(f"Verifier failed: {result.get('error', 'Unknown error')}")
+    except Exception as e:
+        st.error(f"Verifier failed: {e}")
 
 result = st.session_state.get("verifier_output")
-if result:
-    st.success("verifier completed and saved to memory.")
+if result and result.get("status") == "success":
+    st.success("Verifier completed and saved to memory.")
+    verdict = result.get("quality") or result.get("verdict") or "Unknown"
+    verdict_badge = {
+        "Good": "🟢 Good",
+        "Acceptable": "🟡 Acceptable",
+        "Weak": "🟠 Weak",
+        "Unreliable": "🔴 Unreliable",
+    }.get(verdict, f"⚪ {verdict}")
+
     st.write("### Verdict")
-    st.code(result.get("verdict", "Unknown"))
-    st.write("### Metrics / Notes")
-    st.json(result.get("metrics", {}))
+    st.markdown(f"**{verdict_badge}**")
+    st.write("### Metrics & Notes")
+    st.json({
+        "metrics": result.get("metrics", {}),
+        "notes": result.get("notes", []),
+    })

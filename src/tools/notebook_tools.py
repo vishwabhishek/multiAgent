@@ -22,7 +22,7 @@ class NotebookTools:
             if not api_key:
                 return "❌ Gemini API key not found."
 
-            genai.configure(api_key=api_key)
+            genai.configure(api_key=api_key, transport="rest")
             model = genai.GenerativeModel("gemini-3.8-flash")
 
             prompt = f"""
@@ -39,7 +39,7 @@ class NotebookTools:
             MODEL: {json.dumps(model_output, indent=2)}
             """
 
-            resp = model.generate_content(prompt)
+            resp = model.generate_content(prompt, request_options={"timeout": 12})
             return resp.text
 
         except Exception as e:

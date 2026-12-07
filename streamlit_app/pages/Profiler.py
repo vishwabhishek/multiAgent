@@ -11,7 +11,7 @@ sys.path.append(os.path.join(BASE_DIR, "streamlit_app"))
 from agents.profiler_agent import ProfilerAgent
 from core.a2a_bus import A2ABus
 
-st.set_page_config(page_title="Profiler Agent", layout="wide")
+st.set_page_config(page_title="Profiler Agent", layout="wide", initial_sidebar_state="auto")
 
 from theme_helper import apply_theme
 apply_theme()

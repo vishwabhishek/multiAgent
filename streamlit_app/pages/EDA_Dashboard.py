@@ -15,7 +15,7 @@ sys.path.append(os.path.join(BASE_DIR, "streamlit_app"))
 
 from agents.eda_agent import EDAAgent
 
-st.set_page_config(page_title="EDA Dashboard", layout="wide")
+st.set_page_config(page_title="EDA Dashboard", layout="wide", initial_sidebar_state="auto")
 
 from theme_helper import apply_theme
 apply_theme()
@@ -134,20 +134,23 @@ st.markdown("---")
 # ----------------------
 st.markdown("### 🧩 Missing values & Outliers")
 
-col1, col2 = st.columns(2)
-with col1:
-    missing = df.isnull().sum()
-    if missing.sum() == 0:
-        st.success("No missing values detected.")
-    else:
-        st.table(pd.DataFrame(missing[missing > 0], columns=["missing_count"]))
+missing = df.isnull().sum()
+if missing.sum() == 0:
+    st.success("No missing values detected.")
+else:
+    miss_df = pd.DataFrame(
+        {"Feature": missing[missing > 0].index, "Missing Count": missing[missing > 0].values}
+    )
+    st.dataframe(miss_df, use_container_width=True, hide_index=True)
 
-with col2:
-    outlier_counts = out.get("outlier_counts", {})
-    if outlier_counts:
-        st.table(pd.DataFrame.from_dict(outlier_counts, orient="index", columns=["outliers"]))
-    else:
-        st.info("No outlier information available.")
+outlier_counts = out.get("outlier_counts", {})
+if outlier_counts:
+    out_df = pd.DataFrame(
+        [{"Feature": k, "Outliers": str(int(v))} for k, v in outlier_counts.items()]
+    )
+    st.dataframe(out_df, width="stretch", hide_index=True)
+else:
+    st.info("No outlier information available.")
 
 st.markdown("---")
 
@@ -157,15 +160,18 @@ st.markdown("---")
 st.markdown("### 📈 Skewness, Kurtosis, VIF")
 skew_kurt = out.get("skew_kurtosis", {})
 if skew_kurt:
-    sk_df = pd.DataFrame(skew_kurt).T
-    st.dataframe(sk_df, use_container_width=True)
+    sk_df = pd.DataFrame(skew_kurt).T.reset_index().rename(columns={"index": "Feature"})
+    st.dataframe(sk_df, use_container_width=True, hide_index=True)
 else:
     st.info("No skew/kurtosis info.")
 
 vif = out.get("vif", {})
 if isinstance(vif, dict) and vif.get("status") == "success":
     st.markdown("**VIF (multicollinearity)**")
-    st.table(pd.DataFrame(vif.get("vif", {}), index=["VIF"]).T)
+    vif_df = pd.DataFrame(
+        [{"Feature": k, "VIF": v} for k, v in vif.get("vif", {}).items()]
+    )
+    st.dataframe(vif_df, use_container_width=True, hide_index=True)
 elif isinstance(vif, dict) and vif.get("status") == "skipped":
     st.info("VIF skipped: " + str(vif.get("reason", "")))
 else:

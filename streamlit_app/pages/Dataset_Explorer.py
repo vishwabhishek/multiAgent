@@ -13,7 +13,7 @@ sys.path.append(os.path.join(BASE_DIR, "streamlit_app"))
 from tools.dataset_tools import DatasetTools
 from tools.memory_tools import MemoryTools
 
-st.set_page_config(page_title="Dataset Explorer", layout="wide")
+st.set_page_config(page_title="Dataset Explorer", layout="wide", initial_sidebar_state="auto")
 
 from theme_helper import apply_theme
 apply_theme()
@@ -47,7 +47,7 @@ with col3:
     st.metric("Numeric Columns", df.select_dtypes(include="number").shape[1])
 
 with col4:
-    st.metric("Categorical Columns", df.select_dtypes(include="object").shape[1])
+    st.metric("Categorical Columns", df.select_dtypes(include=["object", "string", "category"]).shape[1])
 
 st.markdown("---")
 
@@ -72,7 +72,7 @@ filtered_df = (
     else df
 )
 
-st.dataframe(filtered_df, use_container_width=True, height=400)
+st.dataframe(filtered_df, use_container_width=True, height=400, hide_index=True)
 
 st.markdown("---")
 
@@ -115,7 +115,7 @@ with colA:
 
 with colB:
     st.write("### 🔤 Categorical Columns")
-    st.write(df.select_dtypes(include="object").columns.tolist())
+    st.write(df.select_dtypes(include=["object", "string", "category"]).columns.tolist())
 
 st.markdown("---")
 
@@ -149,7 +149,10 @@ with c2:
     st.json(dupes["duplicates_per_column"])
 
 st.write("### Sample Duplicate Rows (first 20)")
-st.dataframe(pd.DataFrame(dupes["sample_duplicate_rows"]))
+if dupes.get("sample_duplicate_rows"):
+    st.dataframe(pd.DataFrame(dupes["sample_duplicate_rows"]), use_container_width=True, hide_index=True)
+else:
+    st.info("No duplicate rows found.")
 
 memory.save("duplicate_analysis", dupes)
 
@@ -164,5 +167,3 @@ dtype_suggestions = dataset_tools.auto_dtype_suggestions(df)
 st.json(dtype_suggestions)
 
 memory.save("dtype_suggestions", dtype_suggestions)
-
-st.success("✨ Dataset Explorer upgraded successfully with new tools!")

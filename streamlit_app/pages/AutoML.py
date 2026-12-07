@@ -9,7 +9,17 @@ import sys
 import google.generativeai as genai
 import json
 
-api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+def _get_api_key():
+    key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    if not key:
+        try:
+            key = st.secrets.get("GEMINI_API_KEY") or st.secrets.get("GOOGLE_API_KEY")
+        except Exception:
+            key = None
+    return key
+
+
+api_key = _get_api_key()
 if api_key:
     genai.configure(api_key=api_key)
 
@@ -24,7 +34,7 @@ from core.a2a_bus import A2ABus
 from agents.model_agent import ModelAgent
 from tools.model_tools import ModelTools
 
-st.set_page_config(page_title="AutoML Dashboard", layout="wide")
+st.set_page_config(page_title="AutoML Dashboard", layout="wide", initial_sidebar_state="auto")
 
 from theme_helper import apply_theme
 apply_theme()
@@ -47,36 +57,87 @@ if "uploaded_df" not in st.session_state:
 df = st.session_state["uploaded_df"]
 
 # ------------------------------------------------------
-# TARGET COLUMN
+# TARGET COLUMN (skip ID-like columns for default)
 # ------------------------------------------------------
 st.subheader("🎯 Select Target Column")
 columns = df.columns.tolist()
-target = st.selectbox("Choose the column to predict:", columns)
+non_id_indices = [
+    i for i, c in enumerate(columns)
+    if not c.lower().endswith("id") and c.lower() != "id"
+]
+default_idx = non_id_indices[-1] if non_id_indices else max(0, len(columns) - 1)
+target = st.selectbox("Choose the column to predict:", columns, index=default_idx)
 
 st.write("### 📄 Dataset Preview")
-st.dataframe(df.head(), use_container_width=True)
+st.dataframe(df.head(), use_container_width=True, hide_index=True)
 st.markdown("---")
 
+
 def gemini_explain_model(result):
-    return """Okay, let's break down this model result in a way that's easy to understand.
+    key = _get_api_key()
+    if key:
+        try:
+            genai.configure(api_key=key, transport="rest")
+            model = genai.GenerativeModel("gemini-3.8-flash")
+            prompt = f"""
+            You are an ML expert. Explain this model result simply and clearly.
 
-Imagine you're teaching a robot to sort different types of fruit. This model is like that robot!
+            MODEL OUTPUT JSON:
+            {json.dumps(result, indent=2)}
 
-1. What the robot is doing (Classification vs. Regression):
-• The task_type is "classification". This means our robot is trying to put things into different categories or classes. Like sorting apples into "Granny Smith", "Red Delicious", etc. If the task type was regression, we would be predicting a number.
+            Explain:
+            1. What task type is this (classification or regression)
+            2. How good is the model performance?
+            3. Are the metrics (accuracy/MSE/F1/R2) strong or weak?
+            4. Give 3 concrete improvements the user can try
+            5. Keep it clear and concise for a beginner
+            """
+            resp = model.generate_content(prompt, request_options={"timeout": 12})
+            if getattr(resp, "text", None):
+                return resp.text
+        except Exception:
+            pass
 
-2. How well is the robot sorting (Model Performance):
-• The model used is a "Random Forest" (model_name: "rf"). Think of it like having a whole bunch of different robots, each with slightly different rules for sorting, and they all vote on the best category.
-• Accuracy: accuracy: 0.24. This means the robot is only sorting the fruit correctly 24% of the time. That's not very good!
-• F1-score: f1_score: 0.1819. A balanced indicator of precision and recall.
+    task_type = result.get("task_type", "unknown")
+    model_name = result.get("model_name", "unknown")
+    metrics = result.get("metrics", {})
 
-3. Are the numbers good or bad?
-• In short, the model's performance is pretty bad. It's not very good at classifying things correctly.
+    if task_type == "classification":
+        acc = metrics.get("accuracy")
+        f1 = metrics.get("f1_score", metrics.get("f1"))
+        perf = (
+            "Strong" if (acc or 0) >= 0.75
+            else "Moderate — room to improve" if (acc or 0) >= 0.45
+            else "Weak — needs feature/target tuning"
+        )
+        metric_summary = (
+            f"- **Accuracy:** `{acc:.3f}` | **Weighted F1:** `{f1:.3f}`\n"
+            if acc is not None and f1 is not None
+            else f"- **Metrics:** `{json.dumps(metrics)}`\n"
+        )
+    else:
+        r2 = metrics.get("r2")
+        mse = metrics.get("mse")
+        perf = (
+            "Strong" if (r2 or 0) >= 0.7
+            else "Moderate — room to improve" if (r2 or 0) >= 0.4
+            else "Weak — consider non-linear features or tuning"
+        )
+        metric_summary = (
+            f"- **R² Score:** `{r2:.3f}` | **MSE:** `{mse:.3f}`\n"
+            if r2 is not None and mse is not None
+            else f"- **Metrics:** `{json.dumps(metrics)}`\n"
+        )
 
-4. How can we make the robot better? (3 Improvements):
-• Feature engineering: extract non-linear interaction terms between daily screen time and sleep quality.
-• Hyperparameter optimization: expand n_estimators from 100 to 300 and tune max_depth.
-• Class balancing: introduce SMOTE oversampling or class-weight penalties to stabilize minority classes."""
+    return (
+        f"**1. Task & Model:** `{task_type}` pipeline using `{model_name}`.\n\n"
+        f"**2. Performance Assessment:** {perf}\n"
+        f"{metric_summary}\n"
+        "**3. Recommended Next Steps:**\n"
+        "- Engineer domain interaction features or normalize skewed numeric columns.\n"
+        "- Tune model hyperparameters (`n_estimators`, `max_depth`, regularization `C`/`alpha`).\n"
+        "- Check class balance / outliers in the target column if accuracy or R² is low."
+    )
 
 
 # ======================================================
@@ -182,26 +243,16 @@ if "model_output" in st.session_state:
 st.markdown("---")
 st.subheader("✨ Gemini Insights (AutoML Explanation)")
 
-if "gemini_explanation" not in st.session_state:
-    st.session_state["gemini_explanation"] = (
-        "Okay, let's break down this model result in a way that's easy to understand.\n\n"
-        "Imagine you're teaching a robot to sort different types of fruit. This model is like that robot!\n\n"
-        "**1. What the robot is doing (Classification vs. Regression):**\n"
-        "• The `task_type` is \"classification\". This means our robot is trying to put things into different categories or classes. Like sorting apples into 'Granny Smith', 'Red Delicious', etc. If the task type was regression, we would be predicting a number.\n\n"
-        "**2. How well is the robot sorting (Model Performance):**\n"
-        "• The model used is a \"Random Forest\" (`model_name`: 'rf'). Think of it like having a whole bunch of different robots, each with slightly different rules for sorting, and they all vote on the best category.\n"
-        "• Accuracy: `accuracy`: **0.24**. This means the robot is only sorting correctly 24% of the time.\n"
-        "• F1-score: `f1_score`: **0.1819**. A more balanced way of measuring how well the robot is doing.\n\n"
-        "**3. Strategic Improvements:**\n"
-        "• Feature engineering on interaction terms between daily screen time and sleep quality.\n"
-        "• Hyperparameter tuning with Bayesian search across max_depth and n_estimators.\n"
-        "• Address multi-class distribution skew via SMOTE synthetic oversampling."
-    )
-
 if st.button("💡 Explain My Model with Gemini"):
-    with st.spinner("Generating insights…"):
-        explanation = gemini_explain_model(result) if 'result' in locals() else st.session_state["gemini_explanation"]
-        st.session_state["gemini_explanation"] = explanation
+    current_model = st.session_state.get("model_output")
+    if isinstance(current_model, dict) and current_model.get("status") == "success":
+        with st.spinner("Generating insights…"):
+            st.session_state["gemini_explanation"] = gemini_explain_model(current_model)
+    else:
+        st.warning("Please train a model first before generating an explanation.")
 
-st.markdown("### 📘 Model Explanation")
-st.write(st.session_state["gemini_explanation"])
+if st.session_state.get("gemini_explanation"):
+    st.markdown("### 📘 Model Explanation")
+    st.write(st.session_state["gemini_explanation"])
+else:
+    st.info("Train a model and click **Explain My Model with Gemini** to generate an interpretation.")

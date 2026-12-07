@@ -10,7 +10,7 @@ sys.path.append(SRC_DIR)
 sys.path.append(os.path.join(BASE_DIR, "streamlit_app"))
 from tools.a2a_tools import A2A_GLOBAL_BUS as a2a
 
-st.set_page_config(page_title="Agent-to-Agent Communication", layout="wide")
+st.set_page_config(page_title="Agent-to-Agent Communication", layout="wide", initial_sidebar_state="auto")
 
 from theme_helper import apply_theme
 apply_theme()
@@ -50,7 +50,7 @@ st.subheader("📥 Inbox (Messages addressed to the UI)")
 inbox = a2a.get_inbox("UI")
 
 if inbox:
-    st.dataframe(pd.DataFrame(inbox), use_container_width=True)
+    st.dataframe(pd.DataFrame(inbox), use_container_width=True, hide_index=True)
 else:
     st.info("No messages for UI yet.")
 
@@ -63,7 +63,7 @@ st.subheader("🧾 All Messages Log")
 log = a2a.get_audit_log()
 
 if log:
-    st.dataframe(pd.DataFrame(log), use_container_width=True)
+    st.dataframe(pd.DataFrame(log), use_container_width=True, hide_index=True)
 else:
     st.info("No messages sent yet.")
 

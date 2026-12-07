@@ -14,7 +14,7 @@ from tools.memory_tools import MemoryTools
 from tools.file_tools import FileTools
 from core.a2a_bus import A2ABus
 
-st.set_page_config(page_title="Notebook Report", layout="wide")
+st.set_page_config(page_title="Notebook Report", layout="wide", initial_sidebar_state="auto")
 
 from theme_helper import apply_theme
 apply_theme()
@@ -65,14 +65,25 @@ st.write(f"{tick(verifier_output)} Verifier output")
 st.success("All required outputs found. You can now generate the notebook.")
 
 nb_path = os.path.join(BASE_DIR, "reports", "auto_report.ipynb")
-st.button("🧾 Generate Notebook")
-st.info("Generating notebook (this will call NotebookSynthesizerAgent)...")
+
+if st.button("🧾 Generate Notebook"):
+    with st.spinner("Generating notebook via NotebookSynthesizerAgent…"):
+        res = agent.run(profiler_output, eda_output, model_output, verifier_output)
+        if res.get("status") == "success":
+            st.success("Notebook generated successfully!")
+        else:
+            st.error(f"Notebook generation failed: {res.get('error', 'Unknown error')}")
 
 if os.path.exists(nb_path):
-    st.success(f"Notebook saved at: `reports/auto_report.ipynb`")
+    st.success("Notebook ready at: `reports/auto_report.ipynb`")
     try:
         with open(nb_path, "rb") as f:
             nb_bytes = f.read()
-        st.download_button(label="⬇️ Download notebook (.ipynb)", data=nb_bytes, file_name="auto_report.ipynb", mime="application/x-ipynb+json")
+        st.download_button(
+            label="⬇️ Download notebook (.ipynb)",
+            data=nb_bytes,
+            file_name="auto_report.ipynb",
+            mime="application/x-ipynb+json",
+        )
     except Exception:
         pass
